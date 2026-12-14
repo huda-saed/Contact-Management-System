@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="logo">C</span><span>Contacts</span></div>
+    <nav class="nav" id="nav">
+      <button data-filter="all" class="active"><span class="ico">👥</span>All contacts<b id="c-all">0</b></button>
+      <button data-filter="favorites"><span class="ico">⭐</span>Favorites<b id="c-favorites">0</b></button>
+      <button data-filter="Family"><span class="ico">🏠</span>Family<b id="c-Family">0</b></button>
+      <button data-filter="Friends"><span class="ico">🤝</span>Friends<b id="c-Friends">0</b></button>
+      <button data-filter="Work"><span class="ico">💼</span>Work<b id="c-Work">0</b></button>
+    </nav>
+    <button class="theme-btn" id="themeBtn"><span id="themeIco">🌙</span><span id="themeTxt">Dark mode</span></button>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn menu" id="menuBtn" aria-label="Open menu">☰</button>
+      <input type="search" id="search" placeholder="Search by name or phone number" aria-label="Search contacts">
+      <button class="btn primary" id="addBtn">+ Add contact</button>
+    </header>
+    <section class="head">
+      <div>
+        <h1 id="title">All contacts</h1>
+        <p class="sub"><span id="total">0</span> total · <span id="shown">0</span> shown</p>
+      </div>
+      <label class="sort">Sort
+        <select id="sort">
+          <option value="az">Name A–Z</option>
+          <option value="za">Name Z–A</option>
+        </select>
+      </label>
+    </section>
+    <section class="grid" id="grid"></section>
+    <div class="empty" id="empty" hidden>
+      <div class="big">📇</div>
+      <h2>No contacts found</h2>
+      <p>Add a contact or change your search and filter.</p>
+    </div>
+  </main>
+</div>
+
+<dialog id="formDlg">
+  <form id="form" novalidate>
+    <h2 id="formTitle">Add contact</h2>
+    <div class="avatar-pick">
+      <div class="avatar big" id="preview">?</div>
+      <div>
+        <label class="btn ghost" for="photo">Upload photo</label>
+        <input type="file" id="photo" accept="image/*" hidden>
+        <button type="button" class="link" id="removePhoto">Remove</button>
+      </div>
+    </div>
+    <label>Full name *<input id="name" maxlength="60" autocomplete="off"><small class="err" id="e-name"></small></label>
+    <div class="row">
+      <label>Phone *<input id="phone" type="tel" placeholder="+1 555 123 4567"><small class="err" id="e-phone"></small></label>
+      <label>Email<input id="email" type="email" placeholder="name@example.com"><small class="err" id="e-email"></small></label>
+    </div>
+    <label>Address<input id="address" maxlength="120"></label>
+    <div class="row">
+      <label>Category
+        <select id="category"><option>Family</option><option>Friends</option><option>Work</option></select>
+      </label>
+      <label class="check"><input type="checkbox" id="fav"> Mark as favorite</label>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn ghost" id="cancel">Cancel</button>
+      <button type="submit" class="btn primary">Save contact</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="delDlg" class="small">
+  <h2>Delete contact?</h2>
+  <p id="delMsg"></p>
+  <div class="actions">
+    <button class="btn ghost" id="delNo">Keep contact</button>
+    <button class="btn danger" id="delYes">Delete</button>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
